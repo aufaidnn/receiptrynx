@@ -13,7 +13,7 @@
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(var(--dot) 2px,transparent 2.5px) 0 0/22px 22px,var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:18px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 350px}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 h1{font-weight:700;font-size:36px;line-height:1.1;margin:0;text-shadow:3px 3px 0 var(--acc)}
 h2{display:inline-block;background:var(--y);color:#12324a;border:2.5px solid var(--bd);border-radius:99px;padding:1px 14px;font-size:15px;font-weight:700;margin:-30px 0 12px -6px;transform:rotate(-2deg);box-shadow:2px 2px 0 var(--bd)}
 .card:nth-of-type(3n+2) h2{background:var(--pk)}.card:nth-of-type(3n) h2{background:var(--mt)}
@@ -32,6 +32,7 @@ button.p{background:var(--acc);color:var(--accT)}#print{background:var(--y);colo
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 12px}
 .chips button{white-space:nowrap;padding:5px 13px;border-radius:99px;font-size:13px;box-shadow:2px 2px 0 var(--bd);background:#d6f0ff;color:#12324a}
 .chips button:nth-child(3n+2){background:#ffe1ec}.chips button:nth-child(3n){background:#d3f7e6}.chips button.on{background:var(--y)}
+main,.stage{min-width:0}.chips{flex-wrap:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.chips button{flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;max-height:340px;overflow:auto;padding:4px 6px 8px 4px}
 .tile{text-align:left;padding:10px;border-radius:16px;line-height:1.25;background:#fff1b8;color:#12324a;box-shadow:3px 3px 0 var(--bd)}
 .tile:nth-child(4n+2){background:#ffd6e5}.tile:nth-child(4n+3){background:#c9f5e2}.tile:nth-child(4n){background:#d2ebff}
@@ -67,7 +68,7 @@ details summary{cursor:pointer;font-weight:700}
 .mbar{display:none}
 @media(min-width:861px){.stage{max-height:calc(100vh - 24px);overflow:auto;padding:0 8px 8px 0}}
 @media(max-width:860px){.stage{position:static}.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:3px solid var(--bd);border-radius:18px;padding:8px 8px 8px 16px;box-shadow:4px 4px 0 var(--bd)}.mbar span{font:700 18px "Courier Prime",monospace}.wrap{padding-bottom:96px}}
-@media(max-width:520px){.wrap{padding:12px 12px 96px;gap:18px}h1{font-size:30px}.card{padding:14px 12px}.g2{grid-template-columns:1fr}.row{grid-template-columns:repeat(3,1fr) 32px}.row .n{grid-column:1/-1}.hd span:first-child{display:none}.grid{grid-template-columns:repeat(2,1fr)}.vars .grid{grid-template-columns:1fr}.feed{margin:-3px 8px 0}}
+@media(max-width:520px){.wrap{padding:12px 12px 96px;gap:18px}h1{font-size:30px}.card{padding:14px 12px}.g2{grid-template-columns:1fr}.row{grid-template-columns:repeat(3,1fr) 32px}.row .n{grid-column:1/-1}.hd span:first-child{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vars .grid{grid-template-columns:minmax(0,1fr)}.feed{margin:-3px 8px 0}}
 @media print{body{background:#fff}.wrap{display:block;padding:0}main,.mbar,.machine,.slot,.bar{display:none}.stage{position:static;max-height:none;overflow:visible;padding:0}.feed{margin:0}}
 </style>
 </head>
@@ -130,7 +131,7 @@ $('rn').value=store.get('rx_next',1);
 var rp=function(n){return (Math.round(n)||0).toLocaleString('id-ID')};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function cats(){var a=['Semua'];CAT.forEach(function(x){if(a.indexOf(x.c)<0)a.push(x.c)});return a}
-function chips(){$('chips').innerHTML=cats().map(function(c){return '<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>'}).join('')}
+function chips(){var sl=$('chips').scrollLeft;$('chips').innerHTML=cats().map(function(c){return '<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>'}).join('');$('chips').scrollLeft=sl}
 function prods(){var m={},q=$('q').value.toLowerCase().trim();
  CAT.forEach(function(x){if(cat!=='Semua'&&x.c!==cat)return;
   if(q&&(x.p+' '+x.v).toLowerCase().indexOf(q)<0)return;
